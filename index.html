@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abiodun Abiola</title>
+<meta name="claude:search" content="Freelancer website with floating 3D objects, one per service: store design, website design, social media, TikTok Shop, email, AI automation and SEO. Visitors grab, throw and click the objects, scroll through the services, and contact by WhatsApp or email. Bright full-colour motion design portfolio.">
+<meta name="description" content="Abiodun Abiola designs stores and websites, markets them, and automates the work behind them. Store design, TikTok Shop, email, AI automation and SEO.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Abiodun Abiola">
+<meta property="og:description" content="I design your store or website, bring people to it, and automate the work behind it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232a3cff'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffc928'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#services">Skip to services</a>
+<header>
+  <a class="logo" href="#top">Abiodun Abiola</a>
+  <nav aria-label="Main">
+    <details class="menu"><summary>Services</summary><div><a href="#store">Store design</a><a href="#site">Website design</a><a href="#social">Social media marketing</a><a href="#tiktok">TikTok Shop</a><a href="#email">Email marketing and automation</a><a href="#ai">AI automation</a><a href="#seo">SEO</a></div></details>
+    <a class="wide" href="#samples">Samples</a><a class="wide" href="#how">How it works</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20book%20a%20call%20about%20my%20project.">Book a call</a>
+  </nav>
+</header>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main>
+<section class="hero" id="top" data-bg="#ffc928" data-fg="#18120a">
+  <h1 aria-label="Abiodun Abiola"><span class="line" aria-hidden="true">Abiodun</span><span class="line" aria-hidden="true">Abiola</span></h1>
+  <div class="intro">
+    <p>I design your store or website, bring people to it, and automate the work behind it.</p>
+    <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20book%20a%20call%20about%20my%20project.">Book a call</a><a class="btn line-btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20talk%20about%20my%20project.">Message me on WhatsApp</a></div>
+    <p class="hint"><span class="mouse">Grab an object and throw it. Click one to see that service.</span><span class="touch">Tap an object to see that service.</span></p>
+  </div>
+</section>
+
+<section class="together" data-bg="#2a3cff" data-fg="#ffffff" aria-label="Why one person">
+  <div class="pin">
+    <p class="cap">You could hire a designer, a marketer, an SEO person and someone for email.</p>
+    <p class="cap">Then spend your week getting them to agree.</p>
+    <p class="cap big">Or hire me for all of it.</p>
+  </div>
+</section>
+
+<div id="services"><h2 class="sr">Services</h2>
+<section class="service" id="store" data-bg="#ff9bc6" data-fg="#18120a" style="--bg:#ff9bc6;--fg:#18120a">
+  <div class="stage" data-object="store"></div>
+  <div class="copy">
+    <h3 class="stretch" aria-label="Store design"><span>Store</span><span>design</span></h3>
+    <p class="lead">Online stores that are easy to browse and easy to buy from.</p>
+    <dl><dt>Good fit if</dt><dd>You sell products and your store looks unfinished, or visitors leave without buying.</dd><dt>You get</dt><dd><ul><li>Homepage, collection and product pages</li><li>Menus, search and a clear path to checkout</li><li>Layouts that work on a phone first</li></ul></dd></dl>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20ask%20about%20Store%20design.">Ask about Store design</a>
+  </div>
+</section>
+<section class="service flip" id="site" data-bg="#2a3cff" data-fg="#ffffff" style="--bg:#2a3cff;--fg:#ffffff">
+  <div class="stage" data-object="site"></div>
+  <div class="copy">
+    <h3 class="stretch" aria-label="Website design"><span>Website</span><span>design</span></h3>
+    <p class="lead">A clear, fast site that explains your business and gets people to contact you.</p>
+    <dl><dt>Good fit if</dt><dd>You need a proper website, or the one you have no longer fits what you do.</dd><dt>You get</dt><dd><ul><li>Page structure, design and build</li><li>Writing that says what you do in plain words</li><li>Contact, booking and enquiry buttons</li></ul></dd></dl>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20ask%20about%20Website%20design.">Ask about Website design</a>
+  </div>
+</section>
+<section class="service" id="social" data-bg="#ff7a2f" data-fg="#18120a" style="--bg:#ff7a2f;--fg:#18120a">
+  <div class="stage" data-object="social"></div>
+  <div class="copy">
+    <h3 class="stretch" aria-label="Social media marketing"><span>Social</span><span>media</span></h3>
+    <p class="lead">Content with a plan behind it, posted when your customers are looking.</p>
+    <dl><dt>Good fit if</dt><dd>You post now and then and it goes nowhere, or you have stopped posting.</dd><dt>You get</dt><dd><ul><li>A content plan for your niche</li><li>Post design and captions</li><li>Scheduling and regular review</li></ul></dd></dl>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20ask%20about%20Social%20media%20marketing.">Ask about Social media marketing</a>
+  </div>
+</section>
+<section class="service flip" id="tiktok" data-bg="#8fd0ff" data-fg="#18120a" style="--bg:#8fd0ff;--fg:#18120a">
+  <div class="stage" data-object="tiktok"></div>
+  <div class="copy">
+    <h3 class="stretch" aria-label="TikTok Shop"><span>TikTok</span><span>Shop</span></h3>
+    <p class="lead">Your products set up to sell inside TikTok, with content to go with them.</p>
+    <dl><dt>Good fit if</dt><dd>You have products that look good on video and want another place to sell them.</dd><dt>You get</dt><dd><ul><li>Shop setup and product listings</li><li>Product titles, images and details</li><li>Direction for the videos that sell them</li></ul></dd></dl>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20ask%20about%20TikTok%20Shop.">Ask about TikTok Shop</a>
+  </div>
+</section>
+<section class="service" id="email" data-bg="#ffc928" data-fg="#18120a" style="--bg:#ffc928;--fg:#18120a">
+  <div class="stage" data-object="email"></div>
+  <div class="copy">
+    <h3 class="stretch" aria-label="Email marketing and automation"><span>Email</span><span>marketing</span></h3>
+    <p class="lead">Emails that go out on their own when someone signs up, leaves a cart or buys.</p>
+    <dl><dt>Good fit if</dt><dd>You collect email addresses and do very little with them.</dd><dt>You get</dt><dd><ul><li>Welcome, abandoned cart and follow-up flows</li><li>Campaigns for launches and offers</li><li>Templates that match your brand</li></ul></dd></dl>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20ask%20about%20Email%20marketing%20and%20automation.">Ask about Email marketing and automation</a>
+  </div>
+</section>
+<section class="service flip" id="ai" data-bg="#7fe0b0" data-fg="#18120a" style="--bg:#7fe0b0;--fg:#18120a">
+  <div class="stage" data-object="ai"></div>
+  <div class="copy">
+    <h3 class="stretch" aria-label="AI automation"><span>AI</span><span>automation</span></h3>
+    <p class="lead">The repetitive work handed to a system, so you can get on with the rest.</p>
+    <dl><dt>Good fit if</dt><dd>You answer the same questions and copy the same details every day.</dd><dt>You get</dt><dd><ul><li>Automatic replies to common questions</li><li>Lead capture and follow-up</li><li>Reports that build themselves</li></ul></dd></dl>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20ask%20about%20AI%20automation.">Ask about AI automation</a>
+  </div>
+</section>
+<section class="service" id="seo" data-bg="#ffffff" data-fg="#18120a" style="--bg:#ffffff;--fg:#18120a">
+  <div class="stage" data-object="seo"></div>
+  <div class="copy">
+    <h3 class="stretch" aria-label="SEO"><span>SEO</span></h3>
+    <p class="lead">Pages that search engines can read and your customers can find.</p>
+    <dl><dt>Good fit if</dt><dd>People search for what you sell and find somebody else.</dd><dt>You get</dt><dd><ul><li>Keyword research and page structure</li><li>Titles, descriptions and headings</li><li>Technical fixes and speed checks</li></ul></dd></dl>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20ask%20about%20SEO.">Ask about SEO</a>
+  </div>
+</section>
+</div>
+
+<section class="platforms" data-bg="#18120a" data-fg="#ffffff">
+  <h2 class="sr">Platforms I build with</h2>
+  <p class="run" aria-label="Shopify, WordPress, Wix and Figma"><span aria-hidden="true">Shopify <i></i> WordPress <i></i> Wix <i></i> Figma <i></i> </span><span aria-hidden="true">Shopify <i></i> WordPress <i></i> Wix <i></i> Figma <i></i> </span></p>
+</section>
+
+<section class="samples" id="samples" data-bg="#ffffff" data-fg="#18120a">
+  <div class="head"><h2 class="stretch"><span>Sample</span><span>designs</span></h2><p>Three sample store designs, made to show style and movement. They are not client projects.</p></div>
+  <div class="rail" tabindex="0" aria-label="Sample designs">
+    <figure><div class="card clay"><b>Sunday Clay</b>
+      <svg class="p1" viewBox="0 0 200 200" aria-hidden="true"><path d="M52 62h96l-10 92q-2 22-38 22t-38-22z" fill="#fff"/><ellipse cx="100" cy="62" rx="48" ry="13" fill="#e9dcff"/><ellipse cx="100" cy="64" rx="39" ry="8" fill="#5a2a12"/><path d="M147 82q38-4 34 28t-44 30" fill="none" stroke="#fff" stroke-width="13"/><path d="M58 112q21-16 42 0t42 0" fill="none" stroke="#5b2bd9" stroke-width="10"/></svg>
+      <svg class="p2" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 46h84q-4 40-42 40T8 46z" fill="#ffc928"/><ellipse cx="50" cy="46" rx="42" ry="9" fill="#ff7a2f"/></svg>
+      <svg class="p3" viewBox="0 0 100 140" aria-hidden="true"><path d="M38 8h24v30q28 16 28 52 0 42-40 42T10 90q0-36 28-52z" fill="#ff9bc6"/></svg>
+      <p>Mugs for slow mornings</p><em>Shop the kiln</em></div><figcaption>Homewares store, products floating in layers</figcaption></figure>
+    <figure><div class="card pepper"><b>Pepper Lab</b>
+      <svg class="p1" viewBox="0 0 120 240" aria-hidden="true"><path d="M44 30h32v42q22 12 22 40v104q0 16-16 16H38q-16 0-16-16V112q0-28 22-40z" fill="#c9140a"/><rect x="40" y="6" width="40" height="30" rx="6" fill="#18120a"/><rect x="22" y="122" width="76" height="70" fill="#ffc928"/><path d="M44 148q22-20 34 4t-30 24q20-6 14-16t-18-12z" fill="#c9140a"/><path d="M32 116v98" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/></svg>
+      <svg class="p2" viewBox="0 0 120 100" aria-hidden="true"><path d="M20 26q34-14 50 16t42 40q-62 8-84-20-16-20-8-36z" fill="#ff3a20"/><path d="M26 28Q20 10 6 10" fill="none" stroke="#1b8a4c" stroke-width="9" stroke-linecap="round"/></svg>
+      <svg class="p3" viewBox="0 0 120 100" aria-hidden="true"><path d="M20 26q34-14 50 16t42 40q-62 8-84-20-16-20-8-36z" fill="#1b8a4c"/><path d="M26 28Q20 10 6 10" fill="none" stroke="#18120a" stroke-width="9" stroke-linecap="round"/></svg>
+      <p>Hot. Hotter. Sorry.</p><em>Pick your heat</em></div><figcaption>Sauce brand, one product and one joke</figcaption></figure>
+    <figure><div class="card rain"><b>Puddle Club</b>
+      <svg class="p1" viewBox="0 0 200 220" aria-hidden="true"><path d="M100 18q34 0 38 36l44 74-26 16-18-26v86H62v-86l-18 26-26-16 44-74q4-36 38-36z" fill="#ffc928"/><path d="M100 54v148" stroke="#18120a" stroke-width="4"/><circle cx="110" cy="92" r="5"/><circle cx="110" cy="124" r="5"/><circle cx="110" cy="156" r="5"/><path d="M74 58q26 22 52 0-4-26-26-26T74 58z" fill="#e39a00"/></svg>
+      <svg class="p2" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 8h36v62l38 14q10 5 10 24H30z" fill="#ff4a26"/><path d="M26 108h90" stroke="#18120a" stroke-width="9" stroke-linecap="round"/></svg>
+      <svg class="p3" viewBox="0 0 80 110" aria-hidden="true"><path d="M40 6q34 44 34 66a34 34 0 0 1-68 0Q6 50 40 6z" fill="#fff"/></svg>
+      <p>Made for jumping in</p><em>Find a size</em></div><figcaption>Kids' rainwear, bright and easy to shop</figcaption></figure>
+  </div>
+</section>
+
+<section class="how" id="how" data-bg="#ff9bc6" data-fg="#18120a">
+  <h2 class="stretch"><span>How it</span><span>works</span></h2>
+  <ol>
+    <li><h3>Message me</h3><p>Tell me about your business and what you need. A few lines are enough.</p></li>
+    <li><h3>We agree the scope</h3><p>I ask my questions, then write down what I will do, what it costs and when.</p></li>
+    <li><h3>I build it</h3><p>You see the work as it grows, so nothing is a surprise at the end.</p></li>
+    <li><h3>We review and launch</h3><p>You tell me what to change, I change it, and it goes live.</p></li>
+  </ol>
+</section>
+
+<section class="faq" id="questions" data-bg="#ffffff" data-fg="#18120a">
+  <h2 class="stretch"><span>Before</span><span>you ask</span></h2>
+  <div><details><summary>Can I hire you for just one thing?</summary><p>Yes. Pick one service, or ask for several and I will plan them together.</p></details><details><summary>Which platforms do you work with?</summary><p>Shopify, WordPress and Wix, with designs made in Figma. If you already have a site, tell me what it runs on and I will look at it first.</p></details><details><summary>How much does it cost?</summary><p>It depends on the size of the job. Send me a few lines about what you need and I will reply with a scope and a price before any work starts.</p></details><details><summary>What do you need from me to begin?</summary><p>Your business name, what you sell or do, any logo or photos you have, and one or two websites you like.</p></details></div>
+</section>
+
+<section class="contact" id="contact" data-bg="#ff7a2f" data-fg="#18120a">
+  <h2 class="stretch"><span>Tell me what</span><span>you need.</span></h2>
+  <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20book%20a%20call%20about%20my%20project.">Book a call</a><a class="btn line-btn" target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20talk%20about%20my%20project.">Message me on WhatsApp</a></div>
+  <p class="ways"><a target="_blank" rel="noopener" href="https://wa.me/2348163389842?text=Hi%20Abiodun%2C%20I%20would%20like%20to%20talk%20about%20my%20project.">+234 816 338 9842</a><a href="mailto:abiodunabiola714@gmail.com">abiodunabiola714@gmail.com</a></p>
+  <footer>Abiodun Abiola, freelance design, marketing and automation</footer>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
