@@ -125,7 +125,7 @@ const heroTall = {store: [-.6, .12, .3, .84], site: [.62, .2, -.4, .74], social:
 const locked = {site: [0, .1, 0, 1.25, 0], store: [-1.95, .95, .5, .85, .35], tiktok: [2.05, -.35, .7, .95, -.3], email: [-1.75, -1.05, .9, .8, .25], ai: [1.35, 1.45, .2, .72, -.2], seo: [.25, -1.15, 1.1, .8, 0], social: [-.15, 1.6, .3, .62, 0]};
 const contactAt = {store: [.36, -.1], site: [.68, .2], social: [.78, -.14], tiktok: [.6, -.3], email: [.8, -.56], ai: [.38, -.62], seo: [.62, -.76]};
 
-let bodies = [], renderer, scene, cam, H = 7.5, W = 12, drag = null, hot = null;
+let bodies = [], renderer, scene, cam, H = 7.5, W = 12, drag = null, hot = null, sharp = 1;
 try { start3D(); } catch (e) { $('#scene').remove(); console.warn('3D is off:', e.message); }
 
 function start3D() {
@@ -135,14 +135,14 @@ function start3D() {
   const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .75;
   const key = new T.DirectionalLight('#fff', 2.2); key.position.set(-4, 7, 8); scene.add(key);
   bodies = order.map((id, i) => {
-    const o = make[id](); scene.add(o); o.position.set((i - 3) * 1.6, 8 + i * 1.5, 0);
+    const o = make[id](); scene.add(o); o.position.set((i - 3) * 1.6, 5 + i * .6, 0);
     return {id, o, i, v: new T.Vector3(), s: .8, spin: 0, spinV: 0, px: 0, py: 0, pr: 0};
   });
 }
 function size() {
   fitName();
   if (!renderer) return;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.75 : 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.75 : 1.5) * sharp);
   renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
   H = 2 * 14 * Math.tan(Math.PI / 12); W = H * cam.aspect;
 }
@@ -175,6 +175,7 @@ function aim(b, t) {
 const P = new T.Vector3();
 function step(dt, t) {
   let seen = false; hot = null;
+  const n = Math.ceil(dt / .017), h = dt / n;
   for (const b of bodies) {
     const a = aim(b, t), p = b.o.position;
     if (drag?.b === b && drag.moved) {
@@ -183,11 +184,13 @@ function step(dt, t) {
     } else if (calm) p.set(a.x, a.y, a.z);
     else {
       const k = 26 - b.i * 1.3, c = 6.2;
-      b.v.x += ((a.x - p.x) * k - b.v.x * c) * dt; b.v.y += ((a.y - p.y) * k - b.v.y * c) * dt; b.v.z += ((a.z - p.z) * k - b.v.z * c) * dt;
-      p.addScaledVector(b.v, dt);
+      for (let i = 0; i < n; i++) {   // small steps keep the motion real-time on slow computers
+        b.v.x += ((a.x - p.x) * k - b.v.x * c) * h; b.v.y += ((a.y - p.y) * k - b.v.y * c) * h; b.v.z += ((a.z - p.z) * k - b.v.z * c) * h;
+        p.addScaledVector(b.v, h);
+      }
     }
     const e = calm ? 1 : 1 - Math.exp(-5 * dt), R = b.o.rotation;
-    b.spinV += (-b.spin * 12 - b.spinV * 3.4) * dt; b.spin += b.spinV * dt;
+    for (let i = 0; i < n; i++) { b.spinV += (-b.spin * 12 - b.spinV * 3.4) * h; b.spin += b.spinV * h; }
     b.ry = (b.ry ?? a.ry) + (a.ry - (b.ry ?? a.ry)) * e;
     R.x += (a.rx - clamp(b.v.y * .05, -.5, .5) - R.x) * e; R.z += (a.rz - clamp(b.v.x * .05, -.6, .6) - R.z) * e; R.y = b.ry + b.spin;
     b.s += (a.s - b.s) * e; b.o.scale.setScalar(b.s);
@@ -245,9 +248,13 @@ function onScroll() {
   const rr2 = run.getBoundingClientRect(); if (rr2.bottom > -200 && rr2.top < vh + 200) run.style.transform = `translateX(${calm ? 0 : -(1 - rr2.top / vh) * innerWidth * .45 }px)`;
 }
 
-let prev = performance.now();
+let prev = performance.now(), slow = 0;
 function frame(ms) {
-  const dt = Math.min(.033, (ms - prev) / 1000); prev = ms;
+  const gap = ms - prev, dt = clamp(gap / 1000, .001, .25); prev = ms;
+  if (renderer && gap < 400) {          // ease off the sharpness if this computer is struggling
+    slow += ((gap > 26 ? 1 : 0) - slow) * .03;
+    if (slow > .7 && sharp > .6) { sharp *= .82; slow = 0; renderer.setPixelRatio(renderer.getPixelRatio() * .82); renderer.setSize(innerWidth, innerHeight, false); }
+  }
   onScroll(); if (!calm && scrollY < innerHeight) swell();
   if (renderer) { step(dt, ms / 1000); document.body.classList.toggle('grab', !!hot && mouse.seen); }
   requestAnimationFrame(frame);
